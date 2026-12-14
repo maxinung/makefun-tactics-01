@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanternfall — Ember-Squad Tactics</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="header"></header>
+  <div id="initiative" aria-label="Turn order"></div>
+  <main>
+    <section id="board-wrap">
+      <canvas id="board" width="836" height="608"></canvas>
+      <div id="legend">
+        <span>🌲 Pinewood cover</span><span>🏮 Hill +range</span>
+        <span>🌊 Moonwater blocks</span><span>🔥 Vent burns</span>
+        <span>⛩ Shrine heals</span><span>🧱 Wall blocks</span>
+      </div>
+    </section>
+    <aside id="panel"></aside>
+  </main>
+  <footer>
+    Mouse: click blue tile to move · click enemy twice to strike · Q skill · Space wait ·
+    Arrows/WASD + Enter also play · Tab cycles targets · Esc cancels · R restart · M mute
+  </footer>
+</div>
+
+<div id="help" role="dialog" aria-label="How to play">
+  <div class="help-card">
+    <h2>🏮 How Lanternfall plays</h2>
+    <p>Four lantern-keepers hold a road against the ash-kin. Units act one at a
+    time in the <b>turn order</b> shown above the board — fastest first, every round.</p>
+    <ul>
+      <li><b>Move, then strike</b> (or strike, then move). Blue tiles are movement,
+      red frames are strike reach.</li>
+      <li><b>Hover an enemy</b> for a forecast: hit chance, damage, counter-attack,
+      and exactly why. Click once to lock it in, again to strike.</li>
+      <li><b>Terrain matters:</b> pinewood gives cover, hills extend a shooter's
+      reach, vents burn, shrines mend, water and walls block.</li>
+      <li><b>Flank:</b> a melee strike beside an ally gains damage and accuracy.
+      Defenders in reach counter at half strength. Keepers beside the Warden
+      take 2 less damage inside his lantern light.</li>
+      <li><b>Skills (Q)</b> recharge over turns: shield an ally, pin a runner,
+      bloom ash over a cluster, or flutter extra tiles.</li>
+      <li>Win by felling every ash-kin. Lose if all four keepers fall.
+      Three missions, each meaner than the last.</li>
+    </ul>
+    <button class="btn primary" data-act="close-help">Back to the road</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
